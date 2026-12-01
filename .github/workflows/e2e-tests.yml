@@ -11,13 +11,13 @@ jobs:
       CYPRESS_RETRIES: 2
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           path: ab_service_bot_manager
       - name: Install AppBuilder
         uses: CruGlobal-AI/ab-install-action@v1
       - name: Check out kitchen-sink tests
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/kitchensink_app
           path: AppBuilder/test/e2e/cypress/e2e/kitchensink_app
@@ -34,13 +34,13 @@ jobs:
         run: npm run test:e2e:app -- --browser chrome
         working-directory: ./AppBuilder
       - name: Save Screenshots 
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: cypress-screenshots
           path: ./AppBuilder/test/e2e/cypress/screenshots
       - name: Save Service Logs
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: ABServices.log

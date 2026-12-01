@@ -5,15 +5,15 @@ on:
       - master
       - develop
 jobs:
-  e2e-tests:
-    uses: ./.github/workflows/e2e-tests.yml
+  unit-tests:
+    uses: ./.github/workflows/unit-tests.yml
   publish:
     name: Push image to GHCR
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-    needs: e2e-tests
+    needs: unit-tests
     steps:
       - name: Extract branch name
         shell: bash
