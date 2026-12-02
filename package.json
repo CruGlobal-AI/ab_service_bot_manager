@@ -6,7 +6,7 @@
    "author": "Johnny Hausman",
    "license": "MIT",
    "dependencies": {
-      "@digiserve/ab-utils": "github:CruGlobal-AI/ab-utils#1.10.2",
+      "@digiserve/ab-utils": "github:CruGlobal-AI/ab-utils#1.11.1",
       "@slack/bolt": "^3.5.0",
       "express": "^4.16.4",
       "node-fetch": "^2.6.7",
@@ -38,6 +38,9 @@
       "prettier": "^3.0.0"
    },
    "overrides": {
-      "@opentelemetry/api": "^1.7.0"
+      "@opentelemetry/api": "^1.7.0",
+      "simple-update-notifier": {
+         "semver": "^7.5.2"
+      }
    }
 }
